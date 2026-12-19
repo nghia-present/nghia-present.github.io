@@ -65,7 +65,7 @@ def nav(b):
     p.click("#prev"); ok("previous button", at(p) == N - 1)
     p.keyboard.press("Space"); ok("space on a focused button presses that button only", at(p) == N - 2, at(p))
     p.click("#dots button:nth-child(9)"); ok("dot jumps", at(p) == 9 and p.evaluate("document.querySelectorAll('#dots [aria-current]').length") == 1)
-    p.wait_for_timeout(1400); first = p.inner_text(".deckf .top .tab"); p.wait_for_timeout(2900)
+    p.wait_for_timeout(1400); first = p.inner_text(".deckf .top .tab"); ok("environments start with School", first == "School"); p.wait_for_timeout(2900)
     ok("environments switch by themselves", p.inner_text(".deckf .top .tab") != first)
     p.click(".deckf .folder:nth-child(4) .tab"); p.wait_for_timeout(3000); ok("click picks an environment and stops the tour", p.inner_text(".deckf .top .tab") == "Personal")
     p.keyboard.press("f"); p.wait_for_timeout(300); ok("F opens full screen", p.evaluate("!!document.fullscreenElement"))
