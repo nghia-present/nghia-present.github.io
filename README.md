@@ -1,8 +1,8 @@
 # Personal AI Productivity Ecosystem
 
-An 18-slide HTML presentation about a personal AI productivity system built on Obsidian and Orchestrator, organized in three parts: Obsidian System, DeepSeek Delegate, and Workflow.
+An 18-slide HTML presentation about a personal AI productivity system built on Obsidian and Orchestrator, organized in three parts: Obsidian System, Workflow, and DeepSeek Delegate.
 
-**Open it:** https://nghiachimngua.github.io/ai-productivity-ecosystem/
+**Open it:** https://nghia-present.github.io/
 
 The password page is a simple curtain, not security. This repository and the page source are public.
 
@@ -27,7 +27,7 @@ Everything is in `site/index.html`: text, styles, script, photography, product s
 ```bash
 pip install playwright opencv-python-headless && playwright install
 PASSWORD=... python3 tests/check.py          # the local file
-PASSWORD=... python3 tests/check.py https://nghiachimngua.github.io/ai-productivity-ecosystem/
+PASSWORD=... python3 tests/check.py https://nghia-present.github.io/
 ```
 
 ## Credits & Licenses

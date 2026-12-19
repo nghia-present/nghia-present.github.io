@@ -56,6 +56,8 @@ def gate(b):
 
 def nav(b):
     p = page(b, 1280, 720)
+    labels = p.evaluate("[...document.querySelectorAll('.slide')].map(s=>s.ariaLabel)")
+    ok("slide section order matches", labels[1] == "Obsidian System" and labels[6] == "Workflow" and labels[12] == "DeepSeek Delegate" and labels[15] == "Live demo" and labels[16] == "Build your own" and labels[17] == "Get the apps", labels)
     for key, want in [("ArrowRight", 2), ("ArrowDown", 3), ("Space", 4), ("PageDown", 5), ("ArrowLeft", 4), ("ArrowUp", 3), ("PageUp", 2), ("Shift+Space", 1), ("ArrowLeft", 1), ("End", N), ("ArrowRight", N), ("Home", 1)]:
         p.keyboard.press(key); ok(f"key {key} goes to {want}", at(p) == want, at(p))
     for n in range(2, N + 1):
