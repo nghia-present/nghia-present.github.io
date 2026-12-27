@@ -381,6 +381,11 @@ def layout(b, sizes=SIZES):
             p.evaluate(f"window.Deck.nav.go({n - 1}, {{instant:true}})")
             p.wait_for_timeout(80)
             r = p.evaluate(LAYOUT_JS)
+            grounds = p.evaluate(
+                """() => ['html', 'body', '.slide.on', '#overview'].map(
+                  q => getComputedStyle(document.querySelector(q)).backgroundColor)"""
+            )
+            ok(f"white background {w}x{h} slide {n}", set(grounds) == {"rgb(255, 255, 255)"}, grounds)
             ok(f"layout {w}x{h} slide {n}", not r["out"], r["out"][:5])
             if (w, h) == (1920, 1080):
                 ok(

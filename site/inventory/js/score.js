@@ -9,16 +9,13 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const COLORS = {
-    paper: '#F7F6F2',
-    inset: '#EDEBE4',
-    line: '#D9D8D2',
+    paper: '#FFFFFF',
+    inset: '#F0F0F2',
+    line: '#D9D9DC',
     ink: '#1C1C1E',
     soft: '#55565A',
     mark: '#8A8A86',
     accent: '#1F4BFF',
-    accentNight: '#8FA8FF',
-    night: '#141416',
-    white: '#FFFFFF',
   };
 
   function el(tag, attrs, parent) {
@@ -135,7 +132,6 @@
    *   t0: number | null (null => independent EOQ intervals)
    *   f: (number|string)[] (or intervals[] when t0 === null)
    *   days: number
-   *   theme: 'paper' | 'cobalt'
    *   height: viewBox height (default 460)
    *   xStart, xEnd: plot span inside 1920 width
    *   showWarehouseGrid: boolean
@@ -153,7 +149,6 @@
     const x1 = opts.xEnd !== undefined ? opts.xEnd : W;
     const padTop = opts.padTop !== undefined ? opts.padTop : 36;
     const padBot = opts.padBot !== undefined ? opts.padBot : opts.showDayMarks ? 54 : 26;
-    const isCobalt = opts.theme === 'cobalt';
     const data = Deck.model.scoreData(opts.inst, opts.t0, opts.f, opts.days);
 
     const svg = el('svg', {
@@ -170,12 +165,12 @@
     const clip = el('clipPath', { id: clipId }, defs);
     const clipRect = el('rect', { x: 0, y: 0, width: W, height: H }, clip);
 
-    const strokeMain = isCobalt ? COLORS.white : COLORS.ink;
-    const strokeSub = isCobalt ? 'rgba(255,255,255,0.34)' : COLORS.line;
-    const fillSaw = isCobalt ? 'rgba(255,255,255,0.14)' : opts.quietRows ? 'rgba(28,28,30,0.035)' : 'rgba(28,28,30,0.055)';
-    const fillWh = isCobalt ? 'rgba(255,255,255,0.22)' : 'rgba(31,75,255,0.12)';
-    const beatFill = isCobalt ? COLORS.white : COLORS.ink;
-    const labelColor = isCobalt ? 'rgba(255,255,255,0.85)' : COLORS.soft;
+    const strokeMain = COLORS.ink;
+    const strokeSub = COLORS.line;
+    const fillSaw = opts.quietRows ? 'rgba(28,28,30,0.035)' : 'rgba(28,28,30,0.055)';
+    const fillWh = 'rgba(31,75,255,0.12)';
+    const beatFill = COLORS.ink;
+    const labelColor = COLORS.soft;
 
     const mapX = (t) => x0 + (t / opts.days) * (x1 - x0);
 
@@ -198,7 +193,7 @@
             y1: (padTop - 8).toFixed(1),
             x2: gx.toFixed(1),
             y2: (H - padBot + 4).toFixed(1),
-            stroke: isCobalt ? 'rgba(255,255,255,0.22)' : COLORS.line,
+            stroke: COLORS.line,
             'stroke-width': 1.4,
           },
           gridLayer

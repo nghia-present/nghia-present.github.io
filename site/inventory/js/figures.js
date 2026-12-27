@@ -21,7 +21,6 @@
         t0: ex.best.t0,
         f: ex.best.f,
         days: 75.2,
-        theme: 'paper',
         height: 450,
         xStart: 0,
         xEnd: 1920,
@@ -41,7 +40,6 @@
         t0: null,
         f: eoq,
         days: 75.2,
-        theme: 'paper',
         height: 470,
         xStart: 190,
         xEnd: 1920,
@@ -58,7 +56,7 @@
     // Slide 4: Interactive frequency lab
     controllers[4] = Deck.ch12.buildSlide4();
 
-    // Slide 5: Opener 2 — full cobalt, white lines, Trial 1 policy (~6 cycles)
+    // Slide 5: Opener 2 — Trial 1 policy (~6 cycles)
     const fig5 = document.getElementById('fig-s5');
     if (fig5) {
       const t1 = ex.trials[0]; // f = [1/2, 1/2, 1/2, 1/2, 2], t0 = 8.632
@@ -67,7 +65,6 @@
         t0: t1.t0,
         f: t1.f,
         days: t1.t0 * 6,
-        theme: 'cobalt',
         height: 470,
         xStart: 190,
         xEnd: 1920,
@@ -84,7 +81,7 @@
     // Slide 7: Guided 14-trial heuristic walk
     controllers[7] = Deck.ch12.buildSlide7();
 
-    // Slide 8: Opener 3 — night stage + 20,000 dots
+    // Slide 8: Opener 3 — 20,000 dots
     controllers[8] = Deck.ch34.buildSlide8();
 
     // Slide 9: Benchmark and lower bound number line
@@ -108,7 +105,6 @@
         t0: prac.t0,
         f: prac.f,
         days: 70,
-        theme: 'paper',
         height: 470,
         xStart: 120,
         xEnd: 1520,
@@ -135,7 +131,6 @@
         t0: ex.best.t0,
         f: ex.best.f,
         days: 75.2,
-        theme: 'paper',
         height: 360,
         xStart: 0,
         xEnd: 1920,
