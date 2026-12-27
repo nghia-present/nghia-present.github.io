@@ -33,8 +33,6 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ov-tile';
-      if (s.classList.contains('cobalt')) btn.classList.add('ov-cobalt');
-      if (s.classList.contains('night')) btn.classList.add('ov-night');
       btn.dataset.index = String(idx);
       const num = document.createElement('span');
       num.className = 'ov-num';
@@ -58,11 +56,6 @@
       } else {
         slide.removeAttribute('aria-hidden');
       }
-    }
-
-    function updateTheme(slide) {
-      document.body.classList.toggle('theme-cobalt', slide.classList.contains('cobalt'));
-      document.body.classList.toggle('theme-night', slide.classList.contains('night'));
     }
 
     function go(targetIndex, opts) {
@@ -103,7 +96,6 @@
 
       const activeSlide = slides[next];
       activeSlide.scrollTop = 0;
-      updateTheme(activeSlide);
 
       // Update progress and counter
       if (progressBar) {

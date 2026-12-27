@@ -58,16 +58,13 @@
 
 /* === 2. TOKENS === */
 :root {
-  --paper: #F7F6F2;
-  --inset: #EDEBE4;
-  --line: #D9D8D2;
+  --paper: #FFFFFF;
+  --inset: #F0F0F2;
+  --line: #D9D9DC;
   --ink: #1C1C1E;
   --soft: #55565A;
   --mark: #8A8A86;
   --accent: #1F4BFF;
-  --accent-night: #8FA8FF;
-  --night: #141416;
-  --on-night: #F7F6F2;
   --ease: cubic-bezier(.22, 1, .36, 1);
   color-scheme: light;
 }
@@ -98,11 +95,7 @@ body {
   line-height: 1.38;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 480ms var(--ease);
 }
-
-body.theme-cobalt { background: var(--accent); }
-body.theme-night  { background: var(--night); }
 
 button, input {
   font: inherit;
@@ -120,9 +113,6 @@ svg, canvas { display: block; }
   outline-offset: 0.18rem;
   border-radius: 0.25rem;
 }
-
-.theme-cobalt :focus-visible { outline-color: #FFFFFF; }
-.theme-night  :focus-visible { outline-color: var(--accent-night); }
 
 .sr-only {
   position: absolute;
@@ -169,16 +159,6 @@ svg, canvas { display: block; }
   opacity: 0;
   z-index: 1;
   transition: opacity 460ms var(--ease), visibility 0s 460ms;
-}
-
-.slide.cobalt {
-  background: var(--accent);
-  color: #FFFFFF;
-}
-
-.slide.night {
-  background: var(--night);
-  color: var(--on-night);
 }
 
 .stage {
@@ -349,9 +329,6 @@ em { font-style: italic; }
   transition: color 360ms var(--ease);
 }
 
-body.theme-cobalt #chrome { color: rgba(255, 255, 255, 0.78); }
-body.theme-night  #chrome { color: rgba(247, 246, 242, 0.68); }
-
 #progress-track {
   position: fixed;
   left: 0;
@@ -363,18 +340,12 @@ body.theme-night  #chrome { color: rgba(247, 246, 242, 0.68); }
   transition: background-color 360ms var(--ease);
 }
 
-body.theme-cobalt #progress-track { background: rgba(255, 255, 255, 0.24); }
-body.theme-night  #progress-track { background: rgba(247, 246, 242, 0.16); }
-
 #progress-bar {
   height: 100%;
   width: 6.67%;
   background: var(--accent);
   transition: width 460ms var(--ease), background-color 360ms var(--ease);
 }
-
-body.theme-cobalt #progress-bar { background: #FFFFFF; }
-body.theme-night  #progress-bar { background: var(--accent-night); }
 
 #counter {
   font-size: 1.3rem;
@@ -402,11 +373,6 @@ body.theme-night  #progress-bar { background: var(--accent-night); }
   background: rgba(28, 28, 30, 0.06);
 }
 
-body.theme-cobalt .chrome-btn:hover,
-body.theme-night  .chrome-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
 .chrome-btn svg {
   width: 1.25rem;
   height: 1.25rem;
@@ -432,8 +398,8 @@ body.theme-night  .chrome-btn:hover {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(20, 20, 22, 0.94);
-  color: var(--on-night);
+  background: var(--paper);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   padding: 2.8rem 4.2rem 3.2rem;
@@ -465,20 +431,20 @@ body.theme-night  .chrome-btn:hover {
 
 .ov-close {
   font-size: 1.45rem;
-  color: rgba(247, 246, 242, 0.8);
+  color: var(--soft);
   padding: 0.45rem 1.1rem;
-  border: 0.08rem solid rgba(247, 246, 242, 0.28);
+  border: 0.08rem solid var(--line);
   border-radius: 0.4rem;
 }
 
 .ov-close:hover {
-  background: rgba(247, 246, 242, 0.1);
-  color: #FFFFFF;
+  background: var(--inset);
+  color: var(--ink);
 }
 
 .ov-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.4rem;
   flex: 1;
   align-content: center;
@@ -494,35 +460,20 @@ body.theme-night  .chrome-btn:hover {
   border-radius: 0.45rem;
   background: var(--paper);
   color: var(--ink);
-  border: 0.14rem solid transparent;
+  border: 0.14rem solid var(--line);
   transition: transform 160ms var(--ease), border-color 160ms var(--ease);
-}
-
-.ov-tile.ov-cobalt {
-  background: var(--accent);
-  color: #FFFFFF;
-}
-
-.ov-tile.ov-night {
-  background: #222226;
-  color: var(--on-night);
 }
 
 .ov-tile:hover,
 .ov-tile:focus-visible {
   transform: translateY(-0.18rem);
-  border-color: var(--accent-night);
+  border-color: var(--accent);
   outline: none;
 }
 
 .ov-tile[aria-current="true"] {
   border-color: var(--accent);
   box-shadow: 0 0 0 0.14rem var(--accent);
-}
-
-.ov-tile.ov-cobalt[aria-current="true"] {
-  border-color: #FFFFFF;
-  box-shadow: 0 0 0 0.14rem #FFFFFF;
 }
 
 .ov-num {
@@ -648,16 +599,6 @@ body.theme-night  .chrome-btn:hover {
   line-height: 1.35;
 }
 
-.slide.cobalt .opener-ch,
-.slide.cobalt .opener-lead {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.slide.night .opener-ch,
-.slide.night .opener-lead {
-  color: rgba(247, 246, 242, 0.72);
-}
-
 .opener-score-wrap {
   flex: 1;
   min-height: 0;
@@ -666,7 +607,7 @@ body.theme-night  .chrome-btn:hover {
   display: flex;
 }
 
-/* --- SLIDE 2: OPENER 1 (PAPER) --- */
+/* --- SLIDE 2: OPENER 1 --- */
 /* Uses shared opener-stage on paper */
 
 /* --- SLIDE 3: SYSTEM AND TRADE-OFF --- */
@@ -820,8 +761,8 @@ body.theme-night  .chrome-btn:hover {
   flex: none;
 }
 
-/* --- SLIDE 5: OPENER 2 (FULL COBALT) --- */
-/* Uses shared opener-stage + .slide.cobalt */
+/* --- SLIDE 5: OPENER 2 --- */
+/* Uses shared opener-stage on paper */
 
 /* --- SLIDE 6: INTERVAL AND RATIOS --- */
 .s6-body {
@@ -888,7 +829,7 @@ body.theme-night  .chrome-btn:hover {
 
 .s6-formulas-float .formula-box {
   font-size: 1.75rem;
-  background: rgba(247, 246, 242, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   padding: 0.1rem 0.4rem;
   border-radius: 0.25rem;
 }
@@ -898,7 +839,7 @@ body.theme-night  .chrome-btn:hover {
   color: var(--soft);
   text-align: right;
   max-width: 28rem;
-  background: rgba(247, 246, 242, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   padding: 0.08rem 0.35rem;
 }
 
@@ -909,7 +850,7 @@ body.theme-night  .chrome-btn:hover {
   font-size: 1.32rem;
   color: var(--soft);
   font-variant-numeric: tabular-nums;
-  background: rgba(247, 246, 242, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   padding: 0.2rem 0.55rem;
   border-radius: 0.25rem;
   z-index: 4;
@@ -1144,7 +1085,7 @@ body.theme-night  .chrome-btn:hover {
 
 .s7-ctrl-btn:hover { background: var(--line); }
 
-/* --- SLIDE 8: OPENER 3 (NIGHT + 20,000 DOTS) --- */
+/* --- SLIDE 8: OPENER 3 (20,000 DOTS) --- */
 #s8 .stage {
   padding: 0;
 }
@@ -1255,7 +1196,7 @@ body.theme-night  .chrome-btn:hover {
   font-size: 1.32rem;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  background: rgba(247, 246, 242, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   padding: 0.15rem 0.55rem;
   border-radius: 0.25rem;
   z-index: 3;
@@ -1469,7 +1410,7 @@ body.theme-night  .chrome-btn:hover {
 .s14-z2 .s14-z-desc,
 .s14-z3 .s14-z-desc {
   color: var(--ink);
-  background: rgba(247, 246, 242, 0.72);
+  background: rgba(255, 255, 255, 0.72);
   padding: 0.25rem 0.35rem;
   margin: -0.25rem -0.35rem;
   border-radius: 0.2rem;
@@ -1715,20 +1656,14 @@ body.theme-night  .chrome-btn:hover {
   #chrome {
     height: 3.4rem;
     padding: 0 1rem 0.4rem;
-    background: linear-gradient(to top, rgba(247, 246, 242, 0.96) 72%, transparent);
-  }
-  body.theme-cobalt #chrome {
-    background: linear-gradient(to top, rgba(31, 75, 255, 0.96) 72%, transparent);
-  }
-  body.theme-night #chrome {
-    background: linear-gradient(to top, rgba(20, 20, 22, 0.96) 72%, transparent);
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 72%, transparent);
   }
 
   #counter { font-size: 1rem; }
   .chrome-btn { width: 2.6rem; height: 2.6rem; }
   .edge-zone { display: none; }
 
-  .ov-grid { grid-template-columns: repeat(2, 1fr); overflow-y: auto; }
+  .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; overflow-y: auto; }
 }
 
 /* === 10. KATEX CORE (fonts self-hosted above) === */

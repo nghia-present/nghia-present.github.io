@@ -50,15 +50,18 @@
     return cachedCloud;
   }
 
+  // Indexed by cloud.versus: heuristic cheaper, same cost, heuristic dearer
+  const { accent, mark, ink } = Deck.svg.COLORS;
+  const CLOUD_COLORS = [accent, mark, ink];
+
   /* ==========================================================================
-   * SLIDE 8: Night Opener — 20,000 instances in exact Slide 10 coordinates
+   * SLIDE 8: Opener — 20,000 instances in exact Slide 10 coordinates
    * ========================================================================== */
   function buildSlide8() {
     const canvas = document.getElementById('s8-canvas');
     if (!canvas) return null;
 
     const cloud = getInstanceCloud();
-    const COLORS_NIGHT = ['#8FA8FF', 'rgba(200,200,196,0.52)', 'rgba(247,246,242,0.44)'];
 
     // Stage coordinates matching Slide 10's scatter box on 1920x1080
     const BOX = { x0: 225, x1: 1765, y0: 325, y1: 795 };
@@ -108,7 +111,7 @@
         const idx = cloud.order[k];
         const x = m.x0 + cloud.nx[idx] * spanX;
         const y = m.y1 - cloud.ny[idx] * spanY;
-        ctx.fillStyle = COLORS_NIGHT[cloud.versus[idx]];
+        ctx.fillStyle = CLOUD_COLORS[cloud.versus[idx]];
         ctx.fillRect(x - m.r, y - m.r, d, d);
       }
     }
@@ -117,7 +120,7 @@
       const { ctx, cw, ch } = setupCanvas();
       ctx.clearRect(0, 0, cw, ch);
       const m = mapCoords(cw, ch);
-      ctx.globalAlpha = 0.72;
+      ctx.globalAlpha = 0.62;
       drawBatch(ctx, m, 0, cloud.n);
       ctx.globalAlpha = 1;
       drawnCount = cloud.n;
@@ -131,7 +134,7 @@
       const m = mapCoords(cw, ch);
 
       if (reducedMotion) {
-        ctx.globalAlpha = 0.72;
+        ctx.globalAlpha = 0.62;
         drawBatch(ctx, m, 0, cloud.n);
         ctx.globalAlpha = 1;
         drawnCount = cloud.n;
@@ -148,7 +151,7 @@
         const eased = 1 - Math.pow(1 - p, 2.2);
         const target = Math.floor(cloud.n * eased);
         if (target > drawnCount) {
-          ctx.globalAlpha = 0.72;
+          ctx.globalAlpha = 0.62;
           drawBatch(ctx, m, drawnCount, target);
           ctx.globalAlpha = 1;
           drawnCount = target;
@@ -496,8 +499,6 @@
     overlay.appendChild(svg);
 
     // Canvas drawing of 20,000 dots aligned to SVG xL..xR, scT..scB
-    const COLORS_PAPER = ['#1F4BFF', '#8A8A86', '#1C1C1E'];
-
     function drawCanvasDots() {
       const rect = canvas.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
@@ -525,7 +526,7 @@
         const idx = cloud.order[k];
         const x = px0 + cloud.nx[idx] * spanX;
         const y = py1 - cloud.ny[idx] * spanY;
-        ctx.fillStyle = COLORS_PAPER[cloud.versus[idx]];
+        ctx.fillStyle = CLOUD_COLORS[cloud.versus[idx]];
         ctx.fillRect(x - r, y - r, d, d);
       }
       ctx.globalAlpha = 1;
