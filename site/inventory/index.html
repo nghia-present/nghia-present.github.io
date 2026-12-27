@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Group 8 Inventory Management presentation: A New Heuristic to Solve the One-Warehouse N-Retailer Problem.">
+  <meta name="theme-color" content="#F7F6F2">
+  <title>A New Heuristic to Solve the One-Warehouse N-Retailer Problem — Group 8</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F6F2'/%3E%3Cpath d='M4 23V12l8 11V12l8 11V12l8 11' fill='none' stroke='%231C1C1E' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%231F4BFF'/%3E%3Ccircle cx='20' cy='12' r='2.6' fill='%231F4BFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="deck" aria-label="Presentation slides">
+
+    <!-- SLIDE 1: TITLE -->
+    <section id="s1" class="slide" role="region" aria-roledescription="slide" aria-label="Title">
+      <div class="stage bleed">
+        <div class="s1-head opener-head">
+          <h1>A New Heuristic to Solve the One-Warehouse <em>N</em>-Retailer Problem</h1>
+          <p class="s1-q">How can one warehouse coordinate many retailers at lower total cost?</p>
+          <div class="s1-meta">
+            <div class="s1-names">
+              <span>Võ Kiều Giang</span>
+              <span>Cái Hoàng Đăng Hưng</span>
+              <span>Nguyễn Hoàng Nghĩa</span>
+              <span>Lê Minh Khoa</span>
+            </div>
+            <div class="s1-course">
+              <span>Group 8 · Inventory Management (IS023IU) · International University</span>
+              <span>Lecturer: MSc. Tran Duc Khanh Tan</span>
+            </div>
+          </div>
+        </div>
+        <div class="s1-score-wrap" id="fig-s1"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: OPENER 1 (PAPER) -->
+    <section id="s2" class="slide" role="region" aria-roledescription="slide" aria-label="Chapter 1: Introduction and Problem Formulation">
+      <div class="stage bleed opener-stage">
+        <div class="opener-head">
+          <p class="opener-ch">Chapter 1</p>
+          <h2 class="opener-title">Introduction and Problem Formulation</h2>
+          <div class="opener-subrow">
+            <span class="opener-speaker">Võ Kiều Giang</span>
+            <span class="opener-lead">Left alone, every retailer keeps its own rhythm.</span>
+          </div>
+        </div>
+        <div class="opener-score-wrap" id="fig-s2"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SYSTEM AND TRADE-OFF -->
+    <section id="s3" class="slide" role="region" aria-roledescription="slide" aria-label="System and trade-off">
+      <div class="stage">
+        <h2 class="slide-title">Every location trades ordering cost against holding cost</h2>
+        <div class="s3-body">
+          <div class="s3-svg-wrap" id="fig-s3"></div>
+          <p class="s3-bottom">Model: one item, constant known demand, zero lead times, no shortages</p>
+        </div>
+        <div class="prov-row">
+          <span class="prov-tag"><svg class="pmark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="14" y2="8" stroke="#8A8A86" stroke-width="1.8" stroke-linecap="round"/></svg> Five-retailer example, all ordering together</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FREQUENCY LAB -->
+    <section id="s4" class="slide" role="region" aria-roledescription="slide" aria-label="Frequency lab">
+      <div class="stage">
+        <h2 class="slide-title">What helps one retailer can cost the warehouse</h2>
+        <div class="s4-body">
+          <div class="s4-chart-wrap" id="fig-s4"></div>
+          <div class="s4-panel">
+            <div class="s4-block">
+              <span class="s4-label" id="s4-radio-label">Orders per warehouse cycle</span>
+              <div class="radio-group" role="radiogroup" aria-labelledby="s4-radio-label" id="s4-radios">
+                <button type="button" role="radio" aria-checked="true" data-f="1">1</button>
+                <button type="button" role="radio" aria-checked="false" data-f="2">2</button>
+                <button type="button" role="radio" aria-checked="false" data-f="3">3</button>
+                <button type="button" role="radio" aria-checked="false" data-f="4">4</button>
+              </div>
+            </div>
+
+            <div class="s4-block">
+              <span class="s4-label">Average stock</span>
+              <table class="s4-table" aria-label="Average stock in units">
+                <tbody>
+                  <tr><td>Retailer</td><td id="s4-st-ret">3,970</td></tr>
+                  <tr class="s4-wh"><td>Warehouse</td><td id="s4-st-wh">0</td></tr>
+                  <tr class="s4-tot"><td>Together</td><td id="s4-st-tot">3,970</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="s4-block">
+              <div class="s4-cost-head">
+                <span class="s4-label">Cost per day</span>
+                <span class="s4-cost-total" id="s4-c-tot">747</span>
+              </div>
+              <div class="s4-seg-track" aria-hidden="true">
+                <div class="s4-seg s4-seg-ord" id="s4-bar-ord" style="width:20%"></div>
+                <div class="s4-seg s4-seg-ret" id="s4-bar-ret" style="width:80%"></div>
+                <div class="s4-seg s4-seg-wh" id="s4-bar-wh" style="width:0%"></div>
+              </div>
+              <div class="s4-cost-rows">
+                <div class="s4-cost-row">
+                  <span class="s4-cost-name"><span class="s4-swatch" style="background:var(--ink)"></span>Ordering</span>
+                  <span id="s4-c-ord">151</span>
+                </div>
+                <div class="s4-cost-row">
+                  <span class="s4-cost-name"><span class="s4-swatch" style="background:var(--mark)"></span>Retailer holding</span>
+                  <span id="s4-c-ret">596</span>
+                </div>
+                <div class="s4-cost-row">
+                  <span class="s4-cost-name"><span class="s4-swatch" style="background:var(--accent)"></span>Warehouse holding</span>
+                  <span id="s4-c-wh">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="prov-row">
+          <span class="prov-tag"><svg class="pmark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="14" y2="8" stroke="#8A8A86" stroke-width="1.8" stroke-linecap="round"/></svg> Live calculation from the cost model, warehouse cycle held at 9.925 days</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: OPENER 2 (FULL COBALT) -->
+    <section id="s5" class="slide cobalt" role="region" aria-roledescription="slide" aria-label="Chapter 2: Mathematical Model and Methodology">
+      <div class="stage bleed opener-stage">
+        <div class="opener-head">
+          <p class="opener-ch">Chapter 2</p>
+          <h2 class="opener-title">Mathematical Model and Methodology</h2>
+          <div class="opener-subrow">
+            <span class="opener-speaker">Cái Hoàng Đăng Hưng</span>
+            <span class="opener-lead">One ratio ties each retailer to the warehouse.</span>
+          </div>
+        </div>
+        <div class="opener-score-wrap" id="fig-s5"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: INTERVAL AND RATIOS -->
+    <section id="s6" class="slide" role="region" aria-roledescription="slide" aria-label="Interval and ratios">
+      <div class="stage">
+        <h2 class="slide-title">One interval and one ratio per retailer describe the plan</h2>
+        <div class="s6-body">
+          <div class="s6-left">
+            <div class="s6-f-formula">
+              <div class="formula-box"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>j</mi></msub><mo>=</mo><mfrac><msub><mi>t</mi><mn>0</mn></msub><msub><mi>t</mi><mi>j</mi></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_j = \frac{t_0}{t_j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.2642em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2921em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
+              <p class="s6-cap">orders per warehouse cycle</p>
+            </div>
+            <div class="s6-beats-wrap" id="fig-s6-beats"></div>
+          </div>
+          <div class="s6-right">
+            <div class="s6-readout" id="s6-readout" aria-live="off"></div>
+            <div class="s6-formulas-float">
+              <div class="formula-box"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>C</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>K</mi><msub><mi>t</mi><mn>0</mn></msub></mfrac><mo>+</mo><mfrac><mrow><mi>H</mi><mtext> </mtext><msub><mi>t</mi><mn>0</mn></msub></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle C(t_0) = \frac{K}{t_0} + \frac{H\,t_0}{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
+              <div class="formula-box"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mi>t</mi><mn>0</mn><mo>∗</mo></msubsup><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>K</mi></mrow><mi>H</mi></mfrac></msqrt></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t_0^* = \sqrt{\frac{2K}{H}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9857em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.44em;vertical-align:-0.769em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.671em;"><span class="svg-align" style="top:-4.4em;"><span class="pstrut" style="height:4.4em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span><span style="top:-3.631em;"><span class="pstrut" style="height:4.4em;"></span><span class="hide-tail" style="min-width:1.02em;height:2.48em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="2.48em" viewBox="0 0 400000 2592" preserveAspectRatio="xMinYMin slice"><path d="M424,2478
+c-1.3,-0.7,-38.5,-172,-111.5,-514c-73,-342,-109.8,-513.3,-110.5,-514
+c0,-2,-10.7,14.3,-32,49c-4.7,7.3,-9.8,15.7,-15.5,25c-5.7,9.3,-9.8,16,-12.5,20
+s-5,7,-5,7c-4,-3.3,-8.3,-7.7,-13,-13s-13,-13,-13,-13s76,-122,76,-122s77,-121,77,-121
+s209,968,209,968c0,-2,84.7,-361.7,254,-1079c169.3,-717.3,254.7,-1077.7,256,-1081
+l0 -0c4,-6.7,10,-10,18,-10 H400000
+v40H1014.6
+s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
+c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2z M1001 80
+h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.769em;"><span></span></span></span></span></span></span></span></span></div>
+              <p class="s6-chart-cap">K: ordering cost per warehouse cycle. H: holding-cost rate.</p>
+            </div>
+            <div class="s6-curve-wrap" id="fig-s6-curve"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: GUIDED WALK OF THE HEURISTIC -->
+    <section id="s7" class="slide" role="region" aria-roledescription="slide" aria-label="Guided walk of the heuristic">
+      <div class="stage">
+        <h2 class="slide-title">Change many retailers first, then one at a time</h2>
+        <div class="s7-body">
+          <div class="s7-main">
+            <div class="s7-steps" id="s7-steps">
+              <div class="s7-step active" data-step="0"><span class="s7-step-num">0</span><span>Order together</span></div>
+              <div class="s7-step" data-step="1"><span class="s7-step-num">1</span><span>Change many</span></div>
+              <div class="s7-step" data-step="2"><span class="s7-step-num">2</span><span>Change one</span></div>
+              <div class="s7-step" data-step="3"><span class="s7-step-num">3</span><span>Stop</span></div>
+              <p class="s7-rule">Keep a change only if total cost falls.</p>
+            </div>
+
+            <div class="s7-center">
+              <div class="s7-ratio-head">
+                <div class="formula-box"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mfrac><msub><mtext>ordering cost</mtext><mi>j</mi></msub><msub><mtext>holding cost</mtext><mi>j</mi></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle r_j = \frac{\text{ordering cost}_j}{\text{holding cost}_j}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5309em;vertical-align:-1.0662em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4647em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord text"><span class="mord">holding cost</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2175em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3802em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.7702em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord text"><span class="mord">ordering cost</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2175em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3802em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.0662em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div>
+              </div>
+              <div class="s7-sheet-wrap" id="fig-s7" tabindex="0" role="button" aria-label="Pause or resume heuristic walk"></div>
+            </div>
+
+            <div class="s7-right">
+              <span class="s7-hero-label">cost per day</span>
+              <span class="s7-hero-cost" id="s7-cost">1,732.95</span>
+              <span class="s7-hero-t0" id="s7-t0">t₀ = 9.925 days</span>
+              <p class="s7-status" id="s7-status">Start</p>
+            </div>
+          </div>
+
+          <div class="s7-timeline">
+            <div class="s7-marks" id="s7-marks" role="group" aria-label="Heuristic trials"></div>
+            <div class="s7-controls">
+              <button type="button" class="s7-ctrl-btn" id="s7-prev" aria-label="Previous trial">Prev</button>
+              <button type="button" class="s7-ctrl-btn" id="s7-play" aria-label="Pause or play trials">Pause</button>
+              <button type="button" class="s7-ctrl-btn" id="s7-next" aria-label="Next trial">Next</button>
+            </div>
+          </div>
+        </div>
+        <div class="prov-row">
+          <span class="prov-tag"><svg class="pmark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#1F4BFF"/></svg> Group 8 program, five-retailer example</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: OPENER 3 (NIGHT + 20,000 DOTS) -->
+    <section id="s8" class="slide night" role="region" aria-roledescription="slide" aria-label="Chapter 3: Results, Verification and Sensitivity Analysis">
+      <div class="stage bleed opener-stage">
+        <canvas id="s8-canvas" aria-hidden="true"></canvas>
+        <div class="opener-head">
+          <p class="opener-ch">Chapter 3</p>
+          <h2 class="opener-title">Results, Verification and Sensitivity Analysis</h2>
+          <div class="opener-subrow">
+            <span class="opener-speaker">Nguyễn Hoàng Nghĩa</span>
+            <span class="opener-lead">Does the rule hold beyond one example?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: BENCHMARK AND LOWER BOUND -->
+    <section id="s9" class="slide" role="region" aria-roledescription="slide" aria-label="Benchmark and lower bound">
+      <div class="stage">
+        <h2 class="slide-title">Our program reproduces the paper's published result</h2>
+        <div class="s9-body">
+          <div class="s9-svg-wrap" id="fig-s9"></div>
+        </div>
+        <div class="prov-row">
+          <span class="prov-tag"><svg class="pmark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Published, Abdul-Jalbar et al. (2010)</span>
+          <span class="prov-tag"><svg class="pmark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#1F4BFF"/></svg> Group 8 program</span>
+          <span class="prov-tag"><svg class="pmark" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><circle cx="4.5" cy="10" r="2.4" fill="#1F4BFF"/><circle cx="11" cy="6" r="2.4" fill="#8A8A86"/><circle cx="17.5" cy="9.5" r="2.4" fill="#1C1C1E"/></svg> Group 8, 20,000 random instances</span>
+          <span class="prov-tag"><svg class="pmark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><line x1="11" y1="1" x2="11" y2="15" stroke="#1C1C1E" stroke-width="1.8"/><path d="M11 3L5 7M11 7L5 11M11 11L5 15M8 1L5 3" stroke="#55565A" stroke-width="1.2"/></svg> Mathematical lower bound</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 20,000 SYSTEMS -->
+    <section id="s10" class="slide" role="region" aria-roledescription="slide" aria-label="20,000 systems">
+      <div class="stage">
+        <div class="s10-head-row">
+          <h2 class="slide-title">Across 20,000 random systems, it grows stronger with size</h2>
+          <div class="s10-legend" aria-label="Comparison with power-of-two">
+            <span class="s10-leg-item"><span class="s10-dot" style="background:var(--accent)"></span>Heuristic cheaper 86.0%</span>
+            <span class="s10-leg-item"><span class="s10-dot" style="background:var(--mark)"></span>Same cost 3.6%</span>
+            <span class="s10-leg-item"><span class="s10-dot" style="background:var(--ink)"></span>Heuristic dearer 10.5%</span>
+          </div>
+        </div>
+        <div class="s10-body">
+          <div class="s10-readout" id="s10-readout" aria-live="off"></div>
+          <div class="s10-plot-area" id="s10-plot-area">
+            <canvas id="s10-canvas" aria-hidden="true"></canvas>
+            <div id="s10-overlay"></div>
+          </div>
+          <p class="s10-foot">Event-by-event simulation of all 20,000 policies: no constraint violated</p>
+        </div>
+        <div class="prov-row">
+          <span class="prov-tag"><svg class="pmark" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><circle cx="4.5" cy="10" r="2.4" fill="#1F4BFF"/><circle cx="11" cy="6" r="2.4" fill="#8A8A86"/><circle cx="17.5" cy="9.5" r="2.4" fill="#1C1C1E"/></svg> Group 8, 20,000 random instances</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: GAP TO THE LOWER BOUND -->
+    <section id="s11" class="slide" role="region" aria-roledescription="slide" aria-label="Gap to the lower bound">
+      <div class="stage">
+        <h2 class="slide-title">On average, it stops 1% above the lower bound</h2>
+        <div class="s11-body">
+          <div class="s11-chart-wrap" id="fig-s11"></div>
+          <p class="s11-meaning">A limit on the error, not a proof of optimality.</p>
+        </div>
+        <div class="prov-row">
+          <span class="prov-tag"><svg class="pmark" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><circle cx="4.5" cy="10" r="2.4" fill="#1F4BFF"/><circle cx="11" cy="6" r="2.4" fill="#8A8A86"/><circle cx="17.5" cy="9.5" r="2.4" fill="#1C1C1E"/></svg> Group 8, 20,000 random instances</span>
+          <span class="prov-tag"><svg class="pmark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><line x1="11" y1="1" x2="11" y2="15" stroke="#1C1C1E" stroke-width="1.8"/><path d="M11 3L5 7M11 7L5 11M11 11L5 15M8 1L5 3" stroke="#55565A" stroke-width="1.2"/></svg> Mathematical lower bound</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: SENSITIVITY -->
+    <section id="s12" class="slide" role="region" aria-roledescription="slide" aria-label="Sensitivity">
+      <div class="stage">
+        <h2 class="slide-title">Retailer data matter far more than warehouse ordering cost</h2>
+        <div class="s12-body">
+          <div class="s12-upper">
+            <div class="s12-ctrl-row">
+              <div class="s12-ctrl-wrap">
+                <span class="s12-ctrl-label" id="s12-radio-label">Multiply the input by</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="s12-radio-label" id="s12-radios">
+                  <button type="button" role="radio" aria-checked="false" data-factor="0.5">×0.5</button>
+                  <button type="button" role="radio" aria-checked="false" data-factor="0.75">×0.75</button>
+                  <button type="button" role="radio" aria-checked="false" data-factor="1.25">×1.25</button>
+                  <button type="button" role="radio" aria-checked="false" data-factor="1.5">×1.5</button>
+                  <button type="button" role="radio" aria-checked="true" data-factor="2">×2</button>
+                </div>
+              </div>
+              <span class="prov-inline"><svg class="pmark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="14" y2="8" stroke="#8A8A86" stroke-width="1.8" stroke-linecap="round"/></svg> Five-retailer example</span>
+            </div>
+            <div class="s12-bars-wrap" id="fig-s12-bars"></div>
+          </div>
+
+          <hr class="s12-divider">
+
+          <div class="s12-lower">
+            <div class="s12-lower-head">
+              <div>
+                <span class="s12-lead">The one weak set out of 16</span>
+                <span class="s12-sub">Very high retailer holding cost, 1,200 random instances</span>
+              </div>
+              <span class="prov-inline"><svg class="pmark" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><circle cx="4.5" cy="10" r="2.4" fill="#1F4BFF"/><circle cx="11" cy="6" r="2.4" fill="#8A8A86"/><circle cx="17.5" cy="9.5" r="2.4" fill="#1C1C1E"/></svg> Group 8, random instances</span>
+            </div>
+            <div class="s12-strip-wrap" id="fig-s12-strip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: OPENER 4 (PAPER, MIRRORED, ALMOST EMPTY) -->
+    <section id="s13" class="slide" role="region" aria-roledescription="slide" aria-label="Chapter 4: Conclusions, Practical Implications and Limitations">
+      <div class="stage bleed opener-stage">
+        <div class="opener-head">
+          <p class="opener-ch">Chapter 4</p>
+          <h2 class="opener-title">Conclusions, Practical Implications and Limitations</h2>
+          <div class="opener-subrow">
+            <span class="opener-lead">From a model to a working calendar.</span>
+            <span class="opener-speaker">Lê Minh Khoa</span>
+          </div>
+        </div>
+        <div class="opener-score-wrap" id="fig-s13"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: WHEN TO TRUST IT -->
+    <section id="s14" class="slide" role="region" aria-roledescription="slide" aria-label="When to trust it">
+      <div class="stage">
+        <h2 class="slide-title">Trust it for steady demand and many retailers</h2>
+        <div class="s14-body">
+          <div class="s14-band">
+            <div class="s14-zone s14-z1">
+              <h3 class="s14-z-title">Trust it</h3>
+              <p class="s14-z-desc">Steady, known demand and many retailers: simple, fast, usually close to the bound.</p>
+            </div>
+            <div class="s14-zone s14-z2">
+              <h3 class="s14-z-title">Compare first</h3>
+              <p class="s14-z-desc">Few retailers, or very high retailer holding cost: compute power-of-two too, keep the cheaper plan.</p>
+            </div>
+            <div class="s14-zone s14-z3">
+              <h3 class="s14-z-title">Extend first</h3>
+              <p class="s14-z-desc">Delivery times, uncertain demand, shortages, capacity limits or discounts: not in the model.</p>
+            </div>
+          </div>
+          <div class="s14-limits">
+            <span class="s14-limits-label">Limits of this study</span>
+            <ul class="s14-limits-list">
+              <li>No guarantee of the optimum</li>
+              <li>No real company data</li>
+              <li>Sensitivity runs: 200 instances per setting, the paper used 1,000</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: CLOSING -->
+    <section id="s15" class="slide" role="region" aria-roledescription="slide" aria-label="Closing">
+      <div class="stage bleed">
+        <div class="s15-head opener-head">
+          <h2 class="slide-title">Simple ratios can coordinate the whole system</h2>
+          <p class="s15-lead">With steady demand, one ratio per retailer, tested against total cost, coordinates the system, usually close to the lower bound.</p>
+          <p class="s15-thanks">Thank you. Questions?</p>
+        </div>
+        <div class="s15-score-wrap" id="fig-s15"></div>
+        <footer class="s15-foot">
+          <p>Abdul-Jalbar, Segerstedt, Sicilia &amp; Nilsson (2010), Computers &amp; Operations Research 37(2), 265–272 · Roundy (1985), Management Science 31(11), 1416–1430</p>
+          <p>AI assistance: Claude (Anthropic), see report, Appendix E. Slides built with Claude and Antigravity, December 2026.</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="edge-prev" class="edge-zone" aria-hidden="true"></div>
+  <div id="edge-next" class="edge-zone" aria-hidden="true"></div>
+
+  <div id="chrome">
+    <span id="counter" aria-hidden="true">1 / 15</span>
+    <button type="button" id="btn-overview" class="chrome-btn" aria-label="Slide overview (O)" aria-expanded="false" aria-controls="overview" title="Slide overview (O)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="2.5" y="3" width="6" height="5" rx="1"/>
+        <rect x="11.5" y="3" width="6" height="5" rx="1"/>
+        <rect x="2.5" y="12" width="6" height="5" rx="1"/>
+        <rect x="11.5" y="12" width="6" height="5" rx="1"/>
+      </svg>
+    </button>
+    <button type="button" id="btn-full" class="chrome-btn" aria-label="Toggle full screen (F)" title="Full screen (F)">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7.5V3h4.5M17 7.5V3h-4.5M3 12.5V17h4.5M17 12.5V17h-4.5"/>
+      </svg>
+    </button>
+  </div>
+  <div id="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+
+  <div id="overview" role="dialog" aria-modal="true" aria-label="Slide overview" aria-hidden="true">
+    <div class="ov-head">
+      <h2>Slide overview</h2>
+      <button type="button" id="ov-close" class="ov-close">Close (Esc)</button>
+    </div>
+    <div id="ov-grid" class="ov-grid"></div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/model.js"></script>
+  <script defer src="js/score.js"></script>
+  <script defer src="js/figures-ch12.js"></script>
+  <script defer src="js/figures-ch34.js"></script>
+  <script defer src="js/figures.js"></script>
+  <script defer src="js/deck.js"></script>
+</body>
+</html>
